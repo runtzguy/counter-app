@@ -1,0 +1,10 @@
+<h2>Todo List</h2>
+
+@if (!todoItems().length) {
+<p>Loading..</p>
+}
+<ul class="todos">
+    @for (todo of todoItems(); track todo.id) {
+    <app-todo-item (todoToggle)="updateTodoItem($event)" [todo]="todo"></app-todo-item>
+    }
+</ul>
