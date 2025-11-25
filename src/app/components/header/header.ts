@@ -1,4 +1,4 @@
-import { Component, Input, Signal } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-header',
@@ -8,5 +8,5 @@ import { Component, Input, Signal } from '@angular/core';
   standalone: true,
 })
 export class Header {
-  @Input() test!: Signal<String>;
+  test = input.required<string>();
 }

@@ -8,21 +8,6 @@ import { HttpClient } from '@angular/common/http';
 export class TodoService {
   http = inject(HttpClient);
 
-  todoItems: Array<TodoType> = [
-    {
-      title: 'groceries',
-      id: 0,
-      userId: 1,
-      completed: false
-    },
-    {
-      title: 'car wash',
-      id: 1,
-      userId: 1,
-      completed: false
-    },
-  ]
-
   getTodoFromApi() {
     return this.http.get<Array<TodoType>>('https://jsonplaceholder.typicode.com/todos')
   }

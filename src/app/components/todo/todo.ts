@@ -2,8 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { TodoService } from '../../services/todo-service';
 import { TodoType } from '../../model/todo.type';
 import { TodoItem } from '../todo-item/todo-item';
-import { throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { of, catchError } from 'rxjs';
 
 @Component({
   standalone: true,
@@ -22,7 +21,7 @@ export class Todo implements OnInit {
       .pipe(
         catchError(err => {
           console.error('Error fetching todos', err);
-          return throwError(() => err);
+          return of([]);
         })
       )
       .subscribe((todos) => {
